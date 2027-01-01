@@ -1,39 +1,35 @@
-# CIFAR-10 CNN Architecture & Optimization Experiments
+# CNN Experiments | CIFAR-10 Architecture & Optimization
 
-## Overview
-This repository contains practical experiments and a comprehensive analysis of Convolutional Neural Network (CNN) models for image classification. The project aims to study and evaluate the impact of various data preprocessing techniques and architecture tuning to achieve the best possible accuracy and reduce overfitting.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-## Dataset
-The models were built and trained on the popular **CIFAR-10** dataset, which contains color images categorized into 10 classes (such as airplanes, automobiles, birds, cats, etc.). The data in this project is split into:
-* **Training Data:** 40,000 images.
-* **Validation Data:** 10,000 images.
-* **Testing Data:** 10,000 images.
+A controlled experimental notebook collection exploring how preprocessing, architecture, regularization, optimization and transfer learning affect image classification on CIFAR-10.
 
-## Key Experiments
-This project is divided into several main experiments and comparisons supported by plotted curves:
+## Experiment map
 
-### 1. Data Preprocessing Comparison
-* Testing the baseline model without preprocessing (pixel range 0-255).
-* Normalization using Min-Max scaling ([0,1]).
-* Data standardization using calculated mean and standard deviation.
+| Study | Comparison |
+|---|---|
+| Data preprocessing | Raw pixels vs normalization vs standardization; augmentation |
+| Architecture | Filter count and depth |
+| Regularization | Dropout and early stopping |
+| Optimization | Five optimizers; Adam learning-rate sensitivity |
+| Evaluation | Confusion matrix, classification report and error analysis |
+| Transfer learning | VGG16 feature extraction, fine-tuning and scratch training |
 
-### 2. Impact of Data Augmentation
-* Comparing model performance with and without using the `ImageDataGenerator` tool.
-* Applying operations like rotation, width/height shifts, horizontal flips, and zoom to improve model generalization and reduce the overfit gap between training and validation accuracy.
+The complete [Assignment2 notebook](Assignment2.ipynb) records a selected CNN test accuracy of **79.78%** on the 10,000-image test split. The lowest reported class recalls were cat (54.8%), bird (66.4%) and dog (69.7%). Earlier iterations are available in [cnn-2-youssef.ipynb](cnn-2-youssef.ipynb) and [notebook93b3dc9e5a.ipynb](notebook93b3dc9e5a.ipynb).
 
-### 3. CNN Architecture Tuning
-* **Filter Count Comparison:** Comparing network performance using different filter sizes (Small, Medium, and Large configurations) to test model capacity.
-* **Network Depth Comparison:** Building and training three models with varying depths (Shallow, Medium Depth, and Deep). 
-* Utilizing `GlobalAveragePooling2D` and `MaxPooling2D` layers to optimally control the network's parameters.
+The standard dataset comprises 50,000 train and 10,000 test images; the notebooks create a 40,000/10,000 train/validation partition.
 
-## Technologies Used
-* **Python 3**.
-* **TensorFlow & Keras** for building and training deep learning models.
-* **NumPy** for matrix and array processing.
-* **Matplotlib & Seaborn** for plotting performance curves (Loss & Accuracy) and confusion matrices.
-* **Scikit-learn** for performance evaluation metrics (Classification Report).
+## Reproduce the experiment
 
-## How to Run
-1. Clone the repository.
-2. Ensure the required libraries (mentioned above) are installed.
-3. Run the cells of the attached `cnn-2-youssef.ipynb` Jupyter Notebook in order to observe the training results of each experiment and view the comparison plots.
+1. Clone this repository and open [`Assignment2.ipynb`](Assignment2.ipynb) in Jupyter or a hosted notebook environment.
+2. Install the dependencies (prefer a fresh virtual environment):
+
+   ```bash
+   pip install tensorflow numpy pandas matplotlib seaborn scikit-learn jupyter
+   ```
+3. Allow Keras to download CIFAR-10 and pretrained VGG16 weights. A GPU is recommended for repeated experiments.
+4. Run the notebook from top to bottom.
+
+## Interpretation and limitations
+
+The results are saved notebook outputs, not a new execution. Some experiments select variants using test accuracy; reserve a final untouched test set for stronger comparisons.
